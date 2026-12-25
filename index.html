@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Google Analytics (GA4): também comprova a propriedade do site no Search Console. Não colocar em /recepcao. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9DQH9GHKBJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9DQH9GHKBJ');
+</script>
 <meta name="description" content="Cherie Be, Tucuruvi, São Paulo. Folheie a revista de procedimentos, toque no serviço e reserve seu momento pelo WhatsApp.">
 <meta property="og:title" content="Cherie Be - Unhas, Cílios e Sobrancelhas">
 <meta property="og:site_name" content="Cherie Be">
@@ -426,7 +434,7 @@ body.com-banner{padding-bottom:100px}
         <button class="btn cheio" id="simular" type="button">Escanear o QR do salão</button>
         <p class="aviso" id="aviso-selo" role="status"></p>
         <div class="premio" id="premio" hidden>
-          <a class="btn cheio" id="resgatar" target="_blank" rel="noopener" href="#">Resgatar no WhatsApp</a>
+          <button class="btn cheio" id="resgatar" type="button">Resgatar no WhatsApp</button>
           <button class="elo" id="novo-cartao" type="button">Já resgatei, começar um novo cartão</button>
         </div>
         <button class="elo sair" id="sair" type="button">Não é você? Sair do cartão</button>
@@ -680,7 +688,8 @@ function desenhar(vis,chegou,revela){
   $('mp-s').textContent=n>=META?'20% off no seu próximo momento.':falta===1?'Falta 1 visita para abrir.':'Faltam '+falta+' visitas para abrir.';
   const ct=$('cartela');ct.classList.remove('revela');if(revela&&!reduz){void ct.offsetWidth;ct.classList.add('revela')}
   $('premio').hidden=n<META;
-  $('resgatar').href=wa('Oiee! Sou cliente fiel: completei meus 10 selos no site e ganhei 20% off. Meu nome é '+est.nome+' e quero agendar meu momento.');
+  /* Botão, e não link: o Analytics registra o endereço dos links de saída, e este leva o nome da cliente. */
+  $('resgatar').onclick=()=>window.open(wa('Oiee! Sou cliente fiel: completei meus 10 selos no site e ganhei 20% off. Meu nome é '+est.nome+' e quero agendar meu momento.'),'_blank','noopener');
 }
 /* Confete dourado em tela cheia: estouro a partir de um ponto e chuva por alguns segundos. */
 const chuva=(()=>{const c=document.createElement('canvas');c.id='chuva';c.setAttribute('aria-hidden','true');c.hidden=true;document.body.appendChild(c);
